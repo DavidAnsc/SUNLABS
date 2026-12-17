@@ -120,6 +120,25 @@ export function App(): ReactElement {
         <div className={flora ? "min-[761px]:grid min-[761px]:grid-cols-2 min-[761px]:items-end min-[761px]:gap-x-[10%]" : ""}><h2 className={h2}>The finer<br />details.</h2><p className="my-[1em] max-w-[320px]">Purposeful hardware. Nothing extra between you and a good day outside.</p><p className={`${note} my-[1em] max-w-[320px] ${flora ? "min-[761px]:col-start-2" : ""}`}>Specifications reproduced from the reference concept. Production specifications are not verified.</p></div>
         <dl className={flora ? "min-[761px]:grid min-[761px]:grid-cols-2 min-[761px]:gap-x-10 min-[1001px]:grid-cols-3" : ""}>{p.specs.map(function([label, value]: [string, string]): ReactElement { return <div key={label} className={`flex justify-between gap-5 border-b border-[#19251e38] py-[21px] text-[15px] ${flora ? "min-[761px]:flex-col min-[761px]:gap-3 min-[761px]:py-6" : ""}`}><dt className="opacity-70">{label}</dt><dd className={`text-right ${flora ? "min-[761px]:text-left min-[761px]:text-xl" : ""}`}>{value}</dd></div>; })}</dl>
       </section>
+      <section aria-labelledby="packaging-heading" className="px-[6%] pt-5 pb-[65px] min-[761px]:pt-10 min-[761px]:pb-[100px]">
+        <div className="grid items-end gap-6 min-[761px]:grid-cols-2 min-[761px]:gap-[10%]">
+          <div><p className="mb-5 text-sm">The {p.name} packaging concept</p><h2 id="packaging-heading" className={h2}><Lines text={p.packaging.headline} /></h2></div>
+          <p className="max-w-[470px] text-base min-[761px]:text-lg">{p.packaging.description}</p>
+        </div>
+        <div className="mt-8 grid items-start gap-7 min-[761px]:mt-12 min-[761px]:grid-cols-2 min-[761px]:gap-10">
+        <figure>
+          <img src={`${import.meta.env.BASE_URL}assets/${current}-packaging.webp`} alt={p.packaging.imageAlt} width={1024} height={1024} loading="lazy" className={`block aspect-square w-full object-contain ${flora ? "rounded-[45px_8px_45px_8px] min-[761px]:rounded-[90px_8px_90px_8px]" : ""}`} />
+          <figcaption className={`${note} mt-4`}>Shipping box concept · Final dimensions and materials to be confirmed.</figcaption>
+        </figure>
+        <figure>
+          <img src={`${import.meta.env.BASE_URL}assets/charging-accessories.webp`} alt="Flat studio render of a white USB-C wall charger beside a neatly coiled white braided USB-C cable" width={1024} height={1024} loading="lazy" className="block aspect-square w-full object-contain" />
+          <figcaption className="mt-4"><h3 className={`${heading} text-2xl`}>The little essentials.</h3><p className="mt-3 max-w-[470px] text-[15px] opacity-80">{p.packaging.accessoryText}</p></figcaption>
+        </figure>
+        </div>
+        <dl className="mt-8 grid gap-7 min-[761px]:mt-12 min-[761px]:grid-cols-3 min-[761px]:gap-10">{p.packaging.details.map(function([title, description]: [string, string]): ReactElement {
+          return <div key={title} className="border-t border-[#19251e38] pt-5"><dt className={`${heading} text-2xl`}>{title}</dt><dd className="mt-3 text-[15px] leading-[1.6] opacity-80">{description}</dd></div>;
+        })}</dl>
+      </section>
       <section id="package" className={`scroll-mt-[90px] bg-[var(--ink)] px-[6%] py-[60px] text-[#f6f6ef] min-[761px]:py-20 ${flora ? "rounded-t-[45px] min-[761px]:rounded-t-[90px]" : ""}`}>
         <div className={flora ? "" : "min-[761px]:flex min-[761px]:items-end min-[761px]:justify-between min-[761px]:gap-[30px]"}><h2 className={h2}>All set.<br />Go outside.</h2><p className="my-[1em] text-[15px]">A thoughtfully considered {p.name} kit.<br />Package proposal — final contents to be confirmed.</p></div>
         <div className={`mt-[45px] grid items-center gap-[15px] min-[761px]:gap-[8%] ${flora ? "min-[761px]:mt-5 min-[761px]:grid-cols-2" : "min-[761px]:grid-cols-[1.2fr_1fr]"}`}><div className={`bg-[#ffffff0b] p-[15px] ${flora ? "rounded-[100px_100px_8px_8px] min-[761px]:order-2 min-[761px]:rounded-[160px_160px_8px_8px]" : "rounded"}`}><ProductImage product={current} packed className="max-h-[430px] p-[25px]" /></div><div><ul className="my-[1em]">{p.kit.map(function([label, value]: [string, string]): ReactElement { return <li key={label} className="flex items-baseline justify-between gap-4 border-b border-[#ffffff30] py-[21px] text-[17px]">{label}<span className="shrink-0 text-right text-[13px] opacity-60">{value}</span></li>; })}</ul><p className={note}>Illustration shows the product only. Accessories are proposed and are not shown.</p></div></div>
